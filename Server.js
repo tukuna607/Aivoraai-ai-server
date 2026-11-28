@@ -38,7 +38,7 @@ try {
 const app = express();
 
 app.use(cors());
-app.use(express.json({ limit: "20mb" }));
+app.use(express.json({ limit: "24mb" }));
 
 const PORT = process.env.PORT || 10000;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
@@ -936,7 +936,7 @@ app.post(
         fileBase64.length * 3 / 4
       );
 
-      if (fileSize > 12 * 1024 * 1024) {
+      if (fileSize > 15 * 1024 * 1024) {
         return res.status(413).json({
           error: "File too large",
           reply: "Please select a file smaller than 12 MB."
